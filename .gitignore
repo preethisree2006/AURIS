@@ -1,0 +1,50 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies
+node_modules/
+dist/
+build/
+
+# AI model weights
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+
+# Audio datasets and generated files
+data/original/*
+data/watermarked/*
+data/tampered/*
+data/reconstructed/*
+!data/**/.gitkeep
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Editor settings
+.vscode/
+.idea/
+
+# Operating system files
+Thumbs.db
+.DS_Store
