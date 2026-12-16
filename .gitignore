@@ -48,3 +48,52 @@ data/reconstructed/*
 # Operating system files
 Thumbs.db
 .DS_Store
+
+# ==========================================
+# MODULE 2 - AUDIO ACQUISITION & PREPROCESSING
+# ==========================================
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+
+# Personal audio recordings
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+
+# Generated audio data
+data/original/*
+data/preprocessed/*
+data/watermarked/*
+data/reconstructed/*
+data/tampered/*
+
+# Generated outputs
+outputs/metadata/*
+outputs/waveforms/*
+outputs/reports/*
+
+# Preserve folder structure
+!data/**/.gitkeep
+!outputs/**/.gitkeep
+
+# Environment and sensitive information
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.tmp
+*.log
+
+# Operating system files
+Thumbs.db
+.DS_Store

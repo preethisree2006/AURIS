@@ -62,6 +62,101 @@ choice for Windows development.
 Initial experiments use synthetic audio. Real speech
 authentication and tamper detection require further testing.
 
+## Module 2 – Audio Acquisition and Preprocessing
+
+### Objective
+
+To implement a standardized audio acquisition and preprocessing pipeline that prepares speech recordings for neural audio processing, watermark embedding and subsequent authentication.
+
+### Implemented Features
+
+- Existing audio file input
+- Live microphone recording
+- Audio format and duration validation
+- Silent audio rejection
+- Stereo-to-mono conversion
+- Audio resampling to 16 kHz
+- Peak amplitude normalization
+- PCM 16-bit WAV output
+- SHA-256 digital fingerprint generation
+- Audio metadata extraction
+- Original and processed audio comparison
+- Waveform visualization
+- Automated batch processing
+- Integrated command-line pipeline
+- Automated unit and integration testing
+
+### Audio Preprocessing Specifications
+
+| Parameter | Specification |
+|---|---|
+| Target Sample Rate | 16,000 Hz |
+| Audio Channels | Mono |
+| Output Format | WAV |
+| Audio Encoding | PCM 16-bit |
+| Target Peak Amplitude | 0.95 |
+| Minimum Duration | 1 Second |
+| Maximum Duration | 60 Seconds |
+| Maximum Input File Size | 25 MB |
+| Metadata Format | JSON |
+| Fingerprint Algorithm | SHA-256 |
+| Visualization Format | PNG |
+
+### Technologies Used
+
+Python, PyTorch, TorchAudio, NumPy, SoundFile, SoundDevice, Matplotlib, Hashlib, JSON and Unittest.
+
+TorchAudio is used for resampling instead of Librosa's SOXR backend due to Windows Application Control compatibility restrictions encountered during development.
+
+### Execution Instructions
+
+Process an existing audio file:
+
+`python -m scripts.run_preprocessing data/original/sample_01.wav`
+
+Record and process live speech:
+
+`python -m scripts.run_preprocessing --record --duration 10`
+
+Execute batch preprocessing:
+
+`python -m scripts.batch_preprocessing`
+
+Generate batch metadata:
+
+`python -m scripts.batch_metadata`
+
+Generate batch waveforms:
+
+`python -m scripts.batch_waveforms`
+
+Execute automated tests:
+
+`python -m unittest discover -s tests -p "test_module2.py" -v`
+
+### Generated Outputs
+
+- `data/preprocessed/` – Standardized speech recordings
+- `outputs/metadata/` – JSON metadata reports
+- `outputs/waveforms/` – Audio waveform comparisons
+- `outputs/reports/` – Local testing evidence
+
+### Testing
+
+The automated testing suite contains 16 test cases covering audio validation, resampling, normalization, encoding, duration preservation, fingerprint generation, metadata extraction, waveform visualization, original file protection and complete pipeline integration.
+
+### Data Privacy
+
+Personal audio recordings and generated outputs are excluded from version control. Synthetic audio is used for automated testing.
+
+### Module Outcome
+
+A standardized speech acquisition and preprocessing pipeline designed to prepare audio for subsequent watermarking, neural codec processing, speech authentication and tamper detection.
+
 ## Project Status
 
 Under Development
+
+### Next Module
+
+Module 3 – Audio Watermarking and Embedding.
