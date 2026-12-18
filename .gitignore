@@ -1,3 +1,4 @@
+
 # ==========================================
 # AURIS - PROJECT GITIGNORE
 # ==========================================
@@ -24,7 +25,7 @@ node_modules/
 dist/
 build/
 
-# AI model weights
+# AI model weights and encoded tensors
 *.pth
 *.pt
 *.ckpt
@@ -63,6 +64,20 @@ data/watermark_metadata/*
 
 # Generated watermark reports
 reports/watermark/*
+
+# ==========================================
+# MODULE 4 - NEURAL AUDIO CODEC INTEGRATION
+# ==========================================
+
+# Encoded audio tokens
+data/encoded/*
+
+# Generated codec evaluation reports
+outputs/codec_reports/*
+
+# ==========================================
+# COMMON PROJECT SETTINGS
+# ==========================================
 
 # Preserve folder structure
 !data/**/.gitkeep
