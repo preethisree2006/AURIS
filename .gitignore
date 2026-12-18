@@ -1,20 +1,25 @@
+# ==========================================
+# AURIS - PROJECT GITIGNORE
+# ==========================================
 
-# Python virtual environment
+# Python virtual environments
 .venv/
 venv/
 
-# Python cache
+# Python cache and testing
 __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
+.coverage
+htmlcov/
 
 # Environment variables and secrets
 .env
 .env.*
 !.env.example
 
-# Frontend dependencies
+# Frontend dependencies and builds
 node_modules/
 dist/
 build/
@@ -26,42 +31,6 @@ build/
 *.safetensors
 *.onnx
 
-# Audio datasets and generated files
-data/original/*
-data/watermarked/*
-data/tampered/*
-data/reconstructed/*
-!data/**/.gitkeep
-
-# Database files
-*.db
-*.sqlite
-*.sqlite3
-
-# Logs
-*.log
-
-# Editor settings
-.vscode/
-.idea/
-
-# Operating system files
-Thumbs.db
-.DS_Store
-
-# ==========================================
-# MODULE 2 - AUDIO ACQUISITION & PREPROCESSING
-# ==========================================
-
-# Python cache
-__pycache__/
-*.pyc
-*.pyo
-
-# Virtual environments
-.venv/
-venv/
-
 # Personal audio recordings
 *.wav
 *.mp3
@@ -69,7 +38,11 @@ venv/
 *.flac
 *.ogg
 
-# Generated audio data
+# ==========================================
+# MODULE 2 - AUDIO PREPROCESSING
+# ==========================================
+
+# Audio datasets and generated files
 data/original/*
 data/preprocessed/*
 data/watermarked/*
@@ -81,18 +54,33 @@ outputs/metadata/*
 outputs/waveforms/*
 outputs/reports/*
 
+# ==========================================
+# MODULE 3 - AUDIO WATERMARKING
+# ==========================================
+
+# Generated watermark metadata
+data/watermark_metadata/*
+
+# Generated watermark reports
+reports/watermark/*
+
 # Preserve folder structure
 !data/**/.gitkeep
 !outputs/**/.gitkeep
+!reports/**/.gitkeep
 
-# Environment and sensitive information
-.env
-.env.*
-!.env.example
+# Database files
+*.db
+*.sqlite
+*.sqlite3
 
-# Temporary files
-*.tmp
+# Logs and temporary files
 *.log
+*.tmp
+
+# Editor settings
+.vscode/
+.idea/
 
 # Operating system files
 Thumbs.db

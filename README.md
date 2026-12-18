@@ -153,10 +153,70 @@ Personal audio recordings and generated outputs are excluded from version contro
 
 A standardized speech acquisition and preprocessing pipeline designed to prepare audio for subsequent watermarking, neural codec processing, speech authentication and tamper detection.
 
-## Project Status
+## Module 3 – Audio Watermarking and Embedding
 
-Under Development
+**Status:** Implementation and initial functional testing completed.
 
-### Next Module
+### Objective
 
-Module 3 – Audio Watermarking and Embedding.
+Implement an AI-based audio watermarking system using Meta AudioSeal to embed, detect, extract and verify binary watermarks within speech recordings.
+
+### Implemented Features
+
+- AudioSeal generator and detector initialization
+- Random 16-bit binary watermark generation
+- Audio watermark embedding
+- Watermark detection
+- Binary message extraction and verification
+- Bit Error Rate (BER) calculation
+- Signal-to-Noise Ratio (SNR) calculation
+- Mean Squared Error (MSE) calculation
+- Automated watermarking pipeline
+- JSON metadata generation
+- Automated testing using pytest
+
+### Technologies Used
+
+- Python 3.11.9
+- PyTorch 2.5.1+cpu
+- TorchAudio 2.5.1+cpu
+- Meta AudioSeal
+- Pytest 9.2.0
+
+### Experimental Results
+
+| Metric | Result |
+|---|---|
+| Watermark length | 16 bits |
+| Embedded message | 1001000011110110 |
+| Extracted message | 1001000011110110 |
+| Watermark detection | Successful |
+| Message recovery accuracy | 100% |
+| Bit errors | 0 |
+| Bit Error Rate | 0.0 |
+| SNR | 26.9894 dB |
+| MSE | 0.00002898 |
+| Audio duration | 15.8507 seconds |
+| Automated tests | 7/7 passed |
+| Test execution time | 16.96 seconds |
+
+### Run the Watermarking Pipeline
+
+```bash
+python -m scripts.run_watermarking data/preprocessed/sample_01_processed.wav
+```
+
+### Run Automated Tests
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest tests/test_module3.py -v
+```
+
+### Current Limitations
+
+The initial evaluation was performed on a single speech recording. Further evaluation across multiple recordings, audio compression and tampering operations is required. Successful watermark recovery alone does not establish complete audio authenticity.
+
+### Outcome
+
+The system successfully embeds and recovers a 16-bit audio watermark in the tested speech recording with zero bit errors. The watermarking pipeline is ready for initial integration with the neural audio codec module.
