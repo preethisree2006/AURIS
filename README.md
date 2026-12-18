@@ -220,3 +220,45 @@ The initial evaluation was performed on a single speech recording. Further evalu
 ### Outcome
 
 The system successfully embeds and recovers a 16-bit audio watermark in the tested speech recording with zero bit errors. The watermarking pipeline is ready for initial integration with the neural audio codec module.
+
+## Module 4 – Neural Audio Codec Integration
+
+### Objective
+
+Integrate the EnCodec neural audio compression model into the AURIS speech authentication pipeline and evaluate watermark robustness after audio compression and reconstruction.
+
+### Implemented Features
+
+- Pretrained EnCodec 24 kHz model integration
+- Audio sample-rate conversion
+- Neural audio encoding and token extraction
+- Compressed token storage
+- Audio decoding and reconstruction
+- Multiple compression bitrate configurations
+- Post-compression AudioSeal watermark verification
+- Bit error rate calculation
+- Signal-to-noise ratio and mean squared error evaluation
+- Automated JSON report generation
+- Unit and integration testing
+
+### Supported Bitrates
+
+1.5, 3, 6, 12 and 24 kbps.
+
+### Execution
+
+`python -m scripts.run_codec data/watermarked/sample_01_processed_watermarked.wav --bandwidth 6`
+
+### Testing
+
+`python -m pytest tests/test_module4.py -v`
+
+### Outputs
+
+- `data/encoded/` – Compressed audio tokens
+- `data/reconstructed/` – Reconstructed audio
+- `outputs/codec_reports/` – Compression and watermark evaluation reports
+
+### Outcome
+
+The module enables neural audio compression and reconstruction while providing measurable evidence of watermark robustness under different compression conditions.

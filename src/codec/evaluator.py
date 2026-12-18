@@ -1,7 +1,7 @@
 
 from pathlib import Path
 import math
-
+import soundfile as sf
 import torch
 import torchaudio
 
@@ -49,9 +49,36 @@ def evaluate_codec(original_path, reconstructed_path, encoded_path):
 
     nominal_bitrate = payload["bandwidth"] * 1000
 
-    original_bitrate = original_sr * 16
+    audio_info = sf.info(str(original_path))
+
+    bit_depths = {
+        "PCM_U8": 8,
+        "PCM_S8": 8,
+        "PCM_16": 16,
+        "PCM_24": 24,
+        "PCM_32": 32,
+        "FLOAT": 32,
+        "DOUBLE": 64
+    }
+
+    bit_depth = bit_depths.get(audio_info.subtype)
+
+    if bit_depth is None:
+        raise ValueError(
+            f"Unsupported audio subtype: {audio_info.subtype}"
+        )
+
+    original_bitrate = (
+        audio_info.samplerate
+        * audio_info.channels
+        * bit_depth
+    )
 
     results = {
+        "original_sample_rate": audio_info.samplerate,
+        "original_channels": audio_info.channels,
+        "original_bit_depth": bit_depth,
+        "original_audio_subtype": audio_info.subtype,
         "duration_seconds": payload["duration"],
         "original_pcm_bitrate_kbps": original_bitrate / 1000,
         "nominal_codec_bitrate_kbps": payload["bandwidth"],
