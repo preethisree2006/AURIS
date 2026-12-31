@@ -262,3 +262,75 @@ Integrate the EnCodec neural audio compression model into the AURIS speech authe
 ### Outcome
 
 The module enables neural audio compression and reconstruction while providing measurable evidence of watermark robustness under different compression conditions.
+
+
+## Module 5 - Audio Tamper Simulation
+
+### Objective
+
+Evaluate the robustness of embedded AudioSeal
+watermarks against different audio modifications.
+
+### Implemented Tampering Techniques
+
+| Technique | Configuration |
+|-----------|---------------|
+| Noise addition | 20 dB SNR |
+| Audio cropping | Remove first 2 seconds |
+| Pitch shifting | +2 semitones |
+| Speed modification | 1.2x |
+| Volume modification | 0.5x amplitude |
+| Resampling | 16 kHz to 8 kHz to 16 kHz |
+| Silence insertion | 1 second |
+| MP3 compression | 64 kbps |
+| Audio replacement | Up to 2 seconds |
+
+### Features
+
+- Automated audio tamper simulation
+- Preservation of original watermarked audio
+- 32-bit floating-point WAV output
+- AudioSeal watermark detection
+- Watermark message extraction
+- Bit Error Rate calculation
+- Watermark verification
+- Tampering parameter recording
+- JSON and CSV evaluation reports
+- Graphical robustness comparison
+- Automated testing
+
+### Source Files
+
+- src/tamper/attacks.py
+- src/tamper/simulator.py
+- src/tamper/evaluator.py
+- scripts/run_tampering.py
+- scripts/plot_tampering.py
+- tests/test_module5.py
+
+### Output Directories
+
+- data/tampered/
+- outputs/tamper_reports/
+
+### Run Module 5
+
+```powershell
+python -m scripts.run_tampering data/watermarked/sample_01_processed_watermarked.wav --message 1001000011110110 --replacement data/original/sample_02.wav
+```
+
+### Generate Comparison Graph
+
+```powershell
+python -m scripts.plot_tampering
+```
+
+### Automated Testing
+
+```powershell
+python -m pytest tests/test_module5.py -v
+```
+
+Module 5 evaluates watermark robustness.
+Watermark presence alone does not establish
+that an audio recording is authentic or unmodified.

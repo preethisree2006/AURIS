@@ -100,3 +100,12 @@ outputs/codec_reports/*
 # Operating system files
 Thumbs.db
 .DS_Store
+
+
+# Module 5 - Generated tampered audio
+data/tampered/*
+!data/tampered/.gitkeep
+
+# Module 5 - Generated reports
+outputs/tamper_reports/*
+!outputs/tamper_reports/.gitkeep
