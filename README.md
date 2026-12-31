@@ -334,3 +334,31 @@ python -m pytest tests/test_module5.py -v
 Module 5 evaluates watermark robustness.
 Watermark presence alone does not establish
 that an audio recording is authentic or unmodified.
+
+## Module 6 – Audio Integrity and Fingerprinting
+
+Module 6 implements an additional audio integrity verification layer using cryptographic hashing and acoustic fingerprinting.
+
+### Implemented Features
+
+- SHA-256 audio file hashing
+- MFCC and spectral feature extraction
+- Global audio fingerprint generation
+- Segment-level fingerprint generation
+- Cosine similarity comparison
+- Audio duration comparison
+- Potential tamper segment identification
+- HMAC-SHA256 metadata integrity protection
+- Batch audio integrity verification
+- JSON report generation
+- Automated unit and integration testing
+
+### Output
+
+The module generates trusted reference fingerprints and integrity verification reports containing hash verification results, acoustic similarity scores, duration differences and suspicious segment information.
+
+### Limitations
+
+The acoustic similarity thresholds are experimental and require calibration using a larger audio dataset. Fixed-length segment comparisons may become misaligned after cropping, insertion or speed modification. Acoustic similarity alone does not establish audio authenticity.
+
+The reference fingerprint signing key must be securely maintained outside version control.

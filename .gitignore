@@ -109,3 +109,14 @@ data/tampered/*
 # Module 5 - Generated reports
 outputs/tamper_reports/*
 !outputs/tamper_reports/.gitkeep
+.secrets/
+
+# Module 6 generated files
+outputs/fingerprints/*
+!outputs/fingerprints/.gitkeep
+
+outputs/integrity_reports/*
+!outputs/integrity_reports/.gitkeep
+
+# Private integrity signing key
+.secrets/
